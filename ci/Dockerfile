@@ -42,10 +42,10 @@ RUN cmake -S .deps/SDL-xenon -B /tmp/sdl-host -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/opt/host -DSDL_TESTS=OFF -DSDL_EXAMPLES=OFF && \
     cmake --build /tmp/sdl-host -j2 && cmake --install /tmp/sdl-host && rm -rf /tmp/sdl-host
 COPY ci/tube360.lock.json ci/tube360-deps.py ci/
+# Tube360 0.4.5+: mbedTLS and curl compile with the app's private core, so the image only carries their pinned sources.
 RUN python3 ci/tube360-deps.py && \
     bash .deps/tube360/tools/build-ffmpeg-x360.sh xbox && \
-    bash .deps/tube360/tools/build-mbedtls-x360.sh && \
-    bash .deps/tube360/tools/build-standalone.sh xbox
+    bash .deps/tube360/tools/build-standalone.sh sources
 COPY licenses /opt/devkit/licenses
 COPY ci /opt/devkit/ci
 COPY upstreams.lock.json /opt/devkit/upstreams.lock.json
